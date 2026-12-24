@@ -1,0 +1,17 @@
+name: Suggest a feature
+description: Describe a workflow the AZ10 project could support.
+title: "[Request] "
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: What are you trying to do?
+      description: Include the application, platform and media format if relevant. Please keep client details private.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What would a successful result look like?
+    validations:
+      required: true
