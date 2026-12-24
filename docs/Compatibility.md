@@ -45,4 +45,4 @@ An application handles MOV demuxing, audio, playback timing, color conversion an
 
 ## Application availability
 
-AZ10 Player and the Adobe importer and exporter are closed-source private previews. The SDK release does not include these applications or their installers. The table above describes the developer libraries. Host applications may use different decoding paths and support a narrower range of media.
+See [AZ10 Player and Adobe plug-ins](Applications.md) for application downloads, tested Adobe hosts, system requirements and known limits. The developer libraries and the closed-source applications ship separately.

@@ -2,6 +2,10 @@
 
 [Downloads](../README.md#downloads) · [Get started](Getting-Started.md) · [Compatibility](Compatibility.md)
 
+## AZ10 Public Preview 1
+
+[Public Preview 1](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-1) includes separate signed installers for the Player, Adobe importer and exporter. See the [application guide](Applications.md) for tested versions, third-party sources and installation instructions.
+
 ## SDK 1.1.0
 
 [Release assets and checksums](https://github.com/deadsound/Azimuth-AZ10--Codec/releases/tag/v1.1.0) · [Source at this version](https://github.com/deadsound/Azimuth-AZ10--Codec/tree/v1.1.0)
@@ -16,7 +20,3 @@
 The normal encoder still produces v4 by default. To add transparency, call `az10_encode_alpha` with a GPU2 configuration. Use `az10_decode_alpha` or `az10_gpu_decode_alpha` to read both older and v5 material. Legacy decode calls reject v5. Keep CPU fallback available for GPU1 pictures on Metal.
 
 Applications that require the new calls can use `find_package(AZ10 1.1 CONFIG REQUIRED COMPONENTS codec)`. Keep the runtime libraries compatible with your build.
-
-### Application downloads
-
-The Player and Adobe plug-ins remain closed-source previews. No application installer is included in SDK 1.1.0.

@@ -10,7 +10,7 @@ Check that the destination application can read AZ10 before delivering a show fi
 - **Logos, titles and overlays** — Use v5 with straight alpha. Choose 4:4:4 for fine colored edges. With 4:2:2, color resolution is reduced horizontally, while the alpha plane stays full resolution.
 - **Before a show** — Confirm frame rate, color tags and audio timing on the target machine. Scrub, loop and composite transparent edges over both light and dark backgrounds.
 
-The **AZ10 Player and Adobe plug-ins are in private preview**. They are closed-source applications and have no public installers in this release. The SDK is for integrating AZ10 into software. Installing it alone does not add AZ10 support to Premiere Pro, After Effects, Media Encoder or your system player.
+For playback, import or export, [download the free Player and Adobe plug-ins](Applications.md). The SDK is for developers integrating AZ10 into software. Installing it alone does not add AZ10 support to Premiere Pro, After Effects, Media Encoder or your system player.
 
 ## If you build software
 

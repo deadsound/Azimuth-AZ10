@@ -18,6 +18,31 @@ Every AZ10 frame is independent. Jump directly to a cue, loop a section or play 
 
 ## Downloads
 
+### Player and Adobe plug-ins
+
+[**AZ10 Public Preview 1**](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-1) · [Installation, compatibility and testing](docs/Applications.md)
+
+Choose **AZ10 Player** for standalone playback, **Importer** to open AZ10 MOVs in Adobe applications, or **Exporter** to render from Premiere Pro and Media Encoder. Install both plug-ins to export and reimport a movie. No SDK installation is required.
+
+| Product | Windows x64 | Apple silicon · macOS 27+ |
+|---|---|---|
+| AZ10 Player | [1.6.0 · MSI](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Player-1.6.0-Windows-x64.msi) (67.5 MB) | [0.8.1 · DMG](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Player-0.8.1-macOS-arm64.dmg) (18.0 MB) |
+| Adobe Importer | [0.2.1 · MSI](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Importer-0.2.1-Windows-x64.msi) (59.8 MB) | [0.2.0 · DMG](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Importer-0.2.0-macOS-arm64.dmg) (11.7 MB) |
+| Adobe Exporter | [1.8.0 · MSI](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Exporter-1.8.0-Windows-x64.msi) (52.3 MB) | [1.1.0 · DMG](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Exporter-1.1.0-macOS-arm64.dmg) (11.7 MB) |
+
+[Windows setup](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Windows-Setup.txt) · [Mac setup](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Mac-Setup.txt) · [SHA-256 checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/SHA256SUMS)
+
+Windows Player requires a Vulkan-capable GPU. The plug-ins target Adobe 2027. After Effects on Mac is unverified. Use the installation guide for tested hosts and known limitations.
+
+The applications use [FFmpeg](https://ffmpeg.org/) shared libraries under the GNU Lesser General Public License, [version 3 or later on Windows](https://www.gnu.org/licenses/lgpl-3.0.html) and [version 2.1 or later on macOS](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). Player and the Windows importer also use libplacebo. The archives include third-party source, license notices and build instructions.
+
+- [Windows library sources · 961 MB](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Windows-Third-Party-Sources.zip)
+- [Mac library sources · 89 MB](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Mac-Third-Party.zip)
+
+The [AZ10 codec SDK](https://github.com/deadsound/Azimuth-AZ10--Codec) is open source under the MIT license. The Player and plug-ins are free, closed-source applications. The third-party licenses apply independently to their components.
+
+### Developer SDK
+
 **SDK 1.1.0 is available now.** These are developer libraries. Choose the source package for examples, conformance tests or a different compiler.
 
 | Platform | Download | Included |
@@ -30,10 +55,6 @@ Every AZ10 frame is independent. Jump directly to a cue, loop a section or play 
 [Release notes](docs/Releases.md) · [SHA-256 checksums](https://github.com/deadsound/Azimuth-AZ10--Codec/releases/download/v1.1.0/SHA256SUMS.txt) · [All SDK releases](https://github.com/deadsound/Azimuth-AZ10--Codec/releases)
 
 Windows builds use MinGW-w64 UCRT64. Build from source for MSVC. All packages require compatible FFmpeg and Zstandard development libraries. The Vulkan decoder also uses libplacebo. See [setup and dependencies](docs/Getting-Started.md).
-
-### Player and Adobe plug-ins
-
-The free AZ10 Player, Adobe importer and Adobe exporter are in **private preview** for Windows and Apple silicon. These applications are closed source. Public installers will be listed here when available. Installing the SDK alone does not enable playback in Adobe applications.
 
 ## Choose a format
 
