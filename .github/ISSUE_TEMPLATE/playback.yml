@@ -1,5 +1,5 @@
 name: Report a problem
-description: Report an AZ10 playback, export, build or integration issue.
+description: Report a problem with encoding, playback, export, builds or integration.
 title: "[AZ10] "
 body:
   - type: markdown
@@ -11,6 +11,7 @@ body:
       label: Component
       options:
         - SDK or codec
+        - AZ10 Encoder
         - AZ10 Player
         - Adobe importer
         - Adobe exporter
@@ -33,7 +34,7 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: Include the host version, driver and build flags when relevant.
+      description: For Encoder, include the preset, source decoder and acceleration settings. Include host and driver details when relevant.
     validations:
       required: true
   - type: textarea

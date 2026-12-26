@@ -11,12 +11,25 @@
   <a href="docs/Getting-Started.md">Get started</a> &nbsp; · &nbsp;
   <a href="docs/Compatibility.md">Compatibility</a> &nbsp; · &nbsp;
   <a href="docs/Performance.md">Benchmarks</a> &nbsp; · &nbsp;
-  <a href="https://github.com/deadsound/Azimuth-AZ10--Codec">Source code</a>
+  <a href="https://github.com/deadsound/Azimuth-AZ10--Codec">SDK source</a>
 </p>
 
 Every AZ10 frame is independent. Jump directly to a cue, loop a section or play frames in reverse without decoding earlier pictures. AZ10 stores 10-bit video in QuickTime MOV files with optional PCM audio tracks. Version 5 adds a full-resolution, lossless 10-bit alpha plane for transparent overlays.
 
 ## Downloads
+
+### AZ10 Encoder
+
+[**Public Preview 2**](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-2) adds a free, standalone batch encoder. Drop in clips or folders, choose 4:2:2 or 4:4:4 and export 10-bit AZ10 MOVs with PCM audio and optional straight alpha. No Adobe subscription or SDK installation is needed.
+
+| Platform | Download | Requirements |
+|---|---|---|
+| Windows x64 | [0.1.0 · Installer](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-2/AZ10-Encoder-0.1.0-Windows-x64.msi) (57.0 MB) · [Portable ZIP](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-2/AZ10-Encoder-0.1.0-Windows-x64.zip) (58.5 MB) | Windows 10 or 11 · .NET Framework 4.8 |
+| Apple silicon | [0.3.0 · Disk image](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-2/AZ10-Encoder-0.3.0-macOS-arm64.dmg) (12.8 MB) | macOS 15 or later |
+
+[Install and encode your first batch](docs/Encoder.md) · [Benchmarks](docs/Performance.md#standalone-encoder) · [SHA-256 checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-2/SHA256SUMS)
+
+Encoder is closed source and uses [FFmpeg](https://ffmpeg.org/) shared libraries. Download the corresponding sources and build instructions for [Windows · LGPL 3+](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-2/AZ10-Windows-Third-Party-Sources.zip) or [Mac · LGPL 2.1+](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-2/AZ10-Mac-Third-Party.zip). [Licenses and notices](docs/Encoder.md#third-party-software)
 
 ### Player and Adobe plug-ins
 
@@ -69,6 +82,7 @@ V4 and v5 compress color with a lossy transform. V5 preserves all 1,024 alpha co
 
 ## Documentation
 
+- [Encode a batch on Windows or Mac](docs/Encoder.md)
 - [Build the SDK and make a sample MOV](docs/Getting-Started.md)
 - [Compare playback and decoder results](docs/Performance.md)
 - [Integrate the C API](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/docs/Integration.md) · [Vulkan](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/docs/GPU.md) · [Metal](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/docs/Metal.md)
@@ -78,4 +92,4 @@ V4 and v5 compress color with a lossy transform. V5 preserves all 1,024 alpha co
 
 [Report a problem or suggest a feature](https://github.com/deadsound/Azimuth-AZ10/issues/new/choose). Issues are public. Use a synthetic reproduction and remove private file paths, client media and credentials from logs.
 
-The [codec SDK](https://github.com/deadsound/Azimuth-AZ10--Codec/tree/v1.1.0) is available under the [MIT license](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/LICENSE). [Third-party notices](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/THIRD_PARTY.md) cover its dependencies. The SDK license applies to the SDK code only. The Player, Adobe plug-ins and Azimuth branding are separate.
+The [codec SDK](https://github.com/deadsound/Azimuth-AZ10--Codec/tree/v1.1.0) is available under the [MIT license](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/LICENSE). [Third-party notices](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/THIRD_PARTY.md) cover its dependencies. The SDK license applies to the SDK code only. The Encoder, Player, Adobe plug-ins and Azimuth branding are separate.

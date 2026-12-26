@@ -2,6 +2,16 @@
 
 [Downloads](../README.md#downloads) · [Get started](Getting-Started.md) · [Compatibility](Compatibility.md)
 
+## AZ10 Public Preview 2
+
+[Download Encoder](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-2) · [Setup and presets](Encoder.md) · [Measurements](Performance.md#standalone-encoder)
+
+- **Windows 0.1.0** ships as an MSI or a portable ZIP. Both include the same signed executables, Vulkan acceleration and CPU fallback.
+- **Mac 0.3.0** ships as a signed, notarized disk image for Apple silicon. Metal accelerates AZ10 encoding. Choose Hardware · VideoToolbox to accelerate supported ProRes 422 and 4444 sources.
+- Both free, closed-source apps support folder queues, Rec. 709 and Rec. 2020 SDR, PCM audio, 4:2:2 and 4:4:4 color, and full-resolution 10-bit straight alpha.
+
+The Player and Adobe plug-ins remain available in Preview 1. The SDK stays at 1.1.0.
+
 ## AZ10 Public Preview 1
 
 [Public Preview 1](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-1) includes separate signed installers for the Player, Adobe importer and exporter. See the [application guide](Applications.md) for tested versions, third-party sources and installation instructions.

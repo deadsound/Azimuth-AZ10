@@ -2,6 +2,39 @@
 
 [Downloads](../README.md#downloads) · [Test instructions](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/docs/Validation.md) · [Compatibility](Compatibility.md)
 
+## Standalone Encoder
+
+[Encoder guide](Encoder.md) · [Public Preview 2](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-2)
+
+### Signed build checks
+
+The signed Windows 0.1.0 and Mac 0.3.0 workers converted progressive 3840 × 2160, 60 fps ProRes clips to AZ10 MOV in Rec. 709 SDR. The test timed whole files, including worker startup and finalization. Each output matched the previously verified movie for that platform and setting by SHA-256. The two systems use different hardware and decoders.
+
+| Machine and processing path | Source | AZ10 output | Frames | Export fps |
+|---|---|---|---:|---:|
+| RTX 3070 Laptop · CPU decode, Vulkan encode | ProRes 422 | 4:2:2 Q10 | 480 | 126.4 |
+| RTX 3070 Laptop · CPU decode, Vulkan encode | ProRes 4444 | 4:2:2 Q10 + alpha | 240 | 67.2 |
+| RTX 3070 Laptop · CPU decode, Vulkan encode | ProRes 4444 | 4:4:4 Q10 + alpha | 240 | 65.4 |
+| M6 Mac mini · VideoToolbox, Metal | ProRes 422 | 4:2:2 Q10 | 480 | 340.0 |
+| M6 Mac mini · VideoToolbox, Metal | ProRes 4444 | 4:4:4 Q10 + alpha | 240 | 149.3 |
+| M6 Mac mini · VideoToolbox, Metal | ProRes 4444 | 4:4:4 Q9 + alpha | 240 | 149.3 |
+
+These are short tests. An additional cold Windows 4:4:4 run took longer and measured 58.6 fps. The Mac mini had 16 GB of unified memory. Results depend on the content, storage, GPU and background activity. These measurements describe file conversion. Test playback separately.
+
+### ProRes quality on Apple silicon
+
+The same Mac worker also exported seven 4K60 profiles with both software and hardware source decoding. The test compared each finished movie with the same software-decoded ProRes reference on the target color grid. Color PSNR uses a peak of 1,023 and weights the three planes by sample count.
+
+- At Q10, hardware decoding measured 0.005–0.021 dB below CPU decoding. The app defaults to CPU decoding for ProRes to preserve previous output.
+- With hardware decoding at Q9, PSNR was 0.71–0.87 dB above the CPU Q10 baseline, and files were 1.0–2.9% larger. This changes both the decoder and the quality setting.
+- Four transparent profiles covered 4:2:2 and 4:4:4 in Rec. 709 and Rec. 2020 SDR. All 7,962,624,000 decoded 10-bit alpha values and 768,000 stereo PCM sample frames matched the reference at each setting.
+
+A separate repeated queue on the Mac mini processed 112,320 frames in 607.4 active seconds at Q10. All 208 files matched their expected digests. Batch throughput averaged 184.9 fps. Four individual exports ran below 60 fps, with the slowest at 29.3 fps.
+
+### Installation checks
+
+Fresh GitHub-hosted runners tested the signed packages separately from the GPU measurements. Windows Server 2025 exercised both portable and installed copies, including launch, CPU conversion, repair and uninstall. macOS 26.7.3 verified signatures, notarization tickets and Gatekeeper, opened the disk image, copied the app, launched it, converted a synthetic clip and removed the test copy. The minimum supported OS versions were not all tested.
+
 ## SDK 1.1.0 release checks
 
 | Configuration | Test results |

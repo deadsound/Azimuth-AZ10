@@ -1,4 +1,10 @@
-# AZ10 Player and Adobe plug-ins
+# AZ10 applications
+
+## Standalone Encoder
+
+[Public Preview 2](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-2) adds the [free Windows and Mac Encoder](Encoder.md) for standalone conversion. See the [Encoder guide](Encoder.md) for its downloads, requirements, installation, removal and third-party libraries. On Mac, drag the Encoder app into Applications.
+
+## Player and Adobe plug-ins
 
 **Public Preview 1** · [All release assets](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-1)
 
@@ -12,13 +18,13 @@ Choose **AZ10 Player** for standalone playback, **Importer** to open AZ10 MOVs i
 
 [Windows setup](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Windows-Setup.txt) · [Mac setup](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Mac-Setup.txt) · [SHA-256 checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/SHA256SUMS)
 
-## Install or remove a product
+## Install or remove the Player or Adobe plug-ins
 
 **Windows.** Open the signed MSI and approve installation. For the Adobe plug-ins, open the target Adobe application once and quit it before running setup. Remove individual products in Windows Settings under Apps → Installed apps.
 
 **Mac.** Open the notarized DMG and double-click Install.app in the disk image. Approve the administrator prompt. Keep the matching image for removal with Uninstall.app.
 
-## Compatibility and limits
+## Player and plug-in compatibility
 
 - **Windows** requires x64. Player requires a Vulkan-capable GPU and a current graphics driver. Testing covered Premiere Pro, Media Encoder and After Effects 2027 on an RTX 3070 Laptop GPU.
 - **Mac** requires Apple silicon and macOS 27 or later. Testing covered Premiere Pro and Media Encoder 2027 on a Mac mini. After Effects on macOS is unverified.

@@ -1,8 +1,10 @@
 # Get started with AZ10
 
-[Downloads](https://github.com/deadsound/Azimuth-AZ10--Codec/releases/tag/v1.1.0) · [Compatibility](Compatibility.md) · [SDK reference](https://github.com/deadsound/Azimuth-AZ10--Codec/tree/v1.1.0)
+[Downloads](../README.md#downloads) · [Compatibility](Compatibility.md) · [SDK reference](https://github.com/deadsound/Azimuth-AZ10--Codec/tree/v1.1.0)
 
 ## If you make video or graphics
+
+Use [AZ10 Encoder](Encoder.md) to convert a file or folder without Adobe. Choose **Standard** for a first test, start the queue and open the resulting MOV in [AZ10 Player](Applications.md). For batch conversion, see the [output settings](Encoder.md#choose-an-output).
 
 Check that the destination application can read AZ10 before delivering a show file. A QuickTime MOV can contain many codecs. An application may recognize the file and play its PCM audio without being able to decode AZ10 video.
 

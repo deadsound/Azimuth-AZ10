@@ -45,4 +45,4 @@ An application handles MOV demuxing, audio, playback timing, color conversion an
 
 ## Application availability
 
-See [AZ10 Player and Adobe plug-ins](Applications.md) for application downloads, tested Adobe hosts, system requirements and known limits. The developer libraries and the closed-source applications ship separately.
+Use [AZ10 Encoder](Encoder.md) for standalone conversion on Windows x64 or Apple silicon. The Mac Encoder targets macOS 15 or later. See [AZ10 Player and Adobe plug-ins](Applications.md) for application downloads, tested Adobe hosts, system requirements and known limits. The developer libraries and the closed-source applications ship separately.
