@@ -221,7 +221,14 @@ def mirror(rel, files, body):
     check({a["name"]: a["digest"] for a in fresh["assets"] if a["name"] in approved and a["state"] == "uploaded"} == approved,
           "Current asset verification failed")
     if fresh["body"].replace("\r", "").strip() != body.strip():
-        api(f"/releases/{TARGET}", "PATCH", {"body": body})
+        # Editing a draft without tag_name can unset its reserved tag.
+        updated = api(f"/releases/{TARGET}", "PATCH", {
+            "tag_name": TAG, "body": body, "draft": fresh["draft"],
+            "prerelease": True, "make_latest": "false",
+        })
+        check(updated["tag_name"] == TAG and updated["draft"] == fresh["draft"] and
+              updated["body"].replace("\r", "").strip() == body.strip(),
+              "Unexpected download page update")
 
 
 def main():

@@ -71,6 +71,17 @@ class Downloads(unittest.TestCase):
                     d.mirror(current(), {name: path}, "title")
                     calls.assert_not_called()
 
+    def test_page_edit_preserves_tag_and_visibility(self):
+        for draft in (True, False):
+            current = {"assets": [], "body": "old", "draft": draft}
+            with patch.object(d, "target", return_value=current), patch.object(d, "api") as api:
+                api.return_value = dict(current, body="new", tag_name=d.TAG)
+                d.mirror(current, {}, "new")
+                api.assert_called_once_with(f"/releases/{d.TARGET}", "PATCH", {
+                    "tag_name": "downloads", "body": "new", "draft": draft,
+                    "prerelease": True, "make_latest": "false",
+                })
+
     def test_incomplete_upload(self):
         starting = {"name": d.PORTABLE, "id": 10, "state": "starter"}
         ready = {"name": d.PORTABLE, "id": 11, "state": "uploaded", "size": 3,
