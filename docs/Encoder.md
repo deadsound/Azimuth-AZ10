@@ -2,10 +2,7 @@
 
 Turn footage, numbered PNG sequences or folders of overlays into 10-bit AZ10 MOV files. Encoder is a free, closed-source desktop app for Windows and Apple silicon. It works independently of Adobe software. To play the results, use [AZ10 Player](Applications.md) or another AZ10-compatible application.
 
-| Platform | Download | Requirements |
-|---|---|---|
-| Windows x64 | [0.2.0 · Installer](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/AZ10-Encoder-0.2.0-Windows-x64.msi) · [Portable ZIP](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/AZ10-Encoder-0.2.0-Windows-x64.zip) | Windows 10 or 11 · .NET Framework 4.8 |
-| Apple silicon | [0.4.0 · Build 7 · Disk image](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/AZ10-Encoder-0.4.0-macOS-arm64.dmg) | macOS 15 or later |
+[**Download AZ10 Encoder for Windows or Mac**](https://github.com/deadsound/Azimuth-AZ10/releases/tag/downloads) · [Release history](Releases.md)
 
 ## Install and remove
 
@@ -14,7 +11,7 @@ Turn footage, numbered PNG sequences or folders of overlays into 10-bit AZ10 MOV
 
 - **Apple silicon** · The app targets macOS 15 and later. Open the DMG, drag AZ10 Encoder to Applications, eject the image and launch the copy in Applications. To remove it, quit the app and move that copy to the Trash. The Mac Player and Adobe plug-ins have separate system requirements.
 
-Use the [checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/SHA256SUMS) to verify your download. Run `Get-FileHash -Algorithm SHA256 .\AZ10-Encoder-0.2.0-Windows-x64.msi` in PowerShell or `shasum -a 256 AZ10-Encoder-0.4.0-macOS-arm64.dmg` in Terminal, substituting the file you chose.
+Use the [checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/downloads/SHA256SUMS) to verify your download. Run `Get-FileHash -Algorithm SHA256 .\AZ10-Encoder-Windows-x64.msi` in PowerShell or `shasum -a 256 AZ10-Encoder-macOS-arm64.dmg` in Terminal, substituting the file you chose.
 
 Both Encoders check for updates daily by default. You choose whether to download and install a newer version. [Manage update checks](Applications.md#update-checks)
 
@@ -79,7 +76,6 @@ Use the desktop version in About or the package name when reporting a problem. T
 
 AZ10 Encoder is free to use and closed source. It uses shared [FFmpeg](https://ffmpeg.org/) libraries under the GNU Lesser General Public License, [version 3 or later on Windows](https://www.gnu.org/licenses/lgpl-3.0.html) and [version 2.1 or later on macOS](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). The platform archives include third-party source, notices and build instructions. Windows Encoder also uses [libdeflate](https://github.com/ebiggers/libdeflate) for PNG decompression. The bundled dependencies retain their own licenses.
 
-- [Windows library sources](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/AZ10-Windows-Third-Party-Sources.zip)
-- [Mac library sources](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/AZ10-Mac-Third-Party.zip)
+[Encoder library sources and notices](https://github.com/deadsound/Azimuth-AZ10/releases/tag/downloads) are listed by platform. For an older version, use the source archive from its [original release](Releases.md).
 
 The open-source [AZ10 codec SDK](https://github.com/deadsound/Azimuth-AZ10--Codec) has a separate MIT license.

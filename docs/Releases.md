@@ -1,6 +1,6 @@
 # AZ10 release notes
 
-[Downloads](../README.md#downloads) · [Get started](Getting-Started.md) · [Compatibility](Compatibility.md)
+[Current downloads](https://github.com/deadsound/Azimuth-AZ10/releases/tag/downloads) · [Get started](Getting-Started.md) · [Compatibility](Compatibility.md)
 
 ## AZ10 Public Preview 3
 
@@ -16,7 +16,7 @@ Mac Player and the Adobe plug-ins remain at their Preview 1 versions. The codec 
 
 ## AZ10 Public Preview 2
 
-[Download Encoder](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-2) · [Setup and presets](Encoder.md) · [Measurements](Performance.md#standalone-encoder)
+[Preview 2 archive](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-2) · [Setup and presets](Encoder.md) · [Measurements](Performance.md#standalone-encoder)
 
 - **Windows 0.1.0** ships as an MSI or a portable ZIP. Both include the same signed executables, Vulkan acceleration and CPU fallback.
 - **Mac 0.3.0** ships as a signed, notarized disk image for Apple silicon. Metal accelerates AZ10 encoding. Choose Hardware · VideoToolbox to accelerate supported ProRes 422 and 4444 sources.
