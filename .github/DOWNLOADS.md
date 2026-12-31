@@ -1,12 +1,29 @@
 # Maintaining AZ10 downloads
 
-Use the [permanent download page](https://github.com/deadsound/Azimuth-AZ10/releases/tag/downloads) for website buttons and bookmarks. Direct files in the README use the same unversioned names as this page. Existing versioned URLs keep serving their original builds.
+Use the [permanent download page](https://github.com/deadsound/Azimuth-AZ10/releases/tag/downloads) for website buttons and bookmarks. Older versioned links keep serving the original packages.
 
-## Shipping a new build
+## Shipping a release
 
-1. Publish the signed and verified assets in a separate release. Use the existing tag format `apps-preview-N` or `apps-vX.Y.Z`. Put the numeric version in each filename, for example `AZ10-Player-1.6.2-Windows-x64.msi`. Keep the platform, product and extension consistent with the previous release.
-2. Include the corresponding third-party archives and a `SHA256SUMS` file with the SHA-256 digest, two spaces and the exact filename on each line. Stage all files before publishing the release.
-3. Check [Refresh AZ10 downloads](https://github.com/deadsound/Azimuth-AZ10/actions/workflows/downloads.yml). It selects the highest numeric version for each package independently, using publication time to break ties. It keeps packages that did not change and verifies replacement files against both the checksums and GitHub's asset digests. The workflow also runs when `updates.json` changes on main.
-4. Verify the public links before announcing the update to users. Run `python3 .github/downloads.py --check` to compare all nine public downloads with their versioned originals. Add `--links website.csv` for a list of current URLs. Update `updates.json` for the shipped apps with their actual versions and build numbers.
+1. Stage signed packages in a draft release tagged `apps-preview-N` or `apps-vX.Y.Z`. Keep the established filenames with the three-part version, for example `AZ10-Player-1.6.2-Windows-x64.msi`. For Windows Encoder, ship the MSI and portable ZIP together with identical application executables.
+2. Include the matching third-party archives and a `SHA256SUMS` file. Each line contains the SHA-256 digest, two spaces and the exact filename. Publish once all files are present.
+3. Follow [Refresh AZ10 downloads](https://github.com/deadsound/Azimuth-AZ10/actions/workflows/downloads.yml). It automatically updates the permanent links and then `updates.json` on `main`. No separate feed edit is needed.
 
-Use **Run workflow** on **main** to retry an interrupted refresh, or if an automated release does not trigger an event. The workflow manages the files on the existing `downloads` release. Keep its tag, release ID and original numbered releases intact. Changes to the set of products, supported packaging formats or file naming conventions require updating the selection rules and tests together.
+## Verification and notifications
+
+The workflow selects the highest numeric version per package, using publication time to break ties. A release may update only part of the catalog. Use a fresh release tag when publishing a new build of an existing version.
+
+A read-only job checks the versioned packages against their published digests and inspects the three apps that support notifications. It does not install or launch them.
+
+| Feed key | Version and build |
+|---|---|
+| `player-windows-x64` | Four numeric file version fields in the signed Player executable inside the MSI |
+| `encoder-windows-x64` | Four numeric file version fields in the signed Encoder executable inside the MSI, also checked against the portable ZIP |
+| `encoder-macos-arm64` | Production Encoder app bundle's `CFBundleShortVersionString` and `CFBundleVersion` inside the DMG |
+
+The publishing job checks the inspected package identities again before changing the permanent downloads. It verifies all nine public downloads and their combined checksums without sending credentials on the download requests. It then checks for a newer release and commits only the changed version entries in a single update to `updates.json`. A build increase alone counts as an update. The feed retains schema 1, unrelated fields and existing entries. No version changes means no commit.
+
+A failed check, a downgrade, conflicting package versions or a concurrent edit blocks the feed write. If the links were refreshed before the failure, the next run verifies them again. Correct the cause and select **Run workflow** on **main**. Release tools that use GitHub's built-in workflow token should also dispatch this workflow explicitly after publication.
+
+## Checking the live files
+
+Run `python3 .github/downloads.py --check` to compare the current downloads with the published versions. Add `--links website.csv` to export the permanent URLs. These commands do not edit the feed. Keep the existing `downloads` release ID, tag and numbered releases intact. If a package layout or naming convention changes, update the readers and tests together.

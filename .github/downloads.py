@@ -231,6 +231,54 @@ def mirror(rel, files, body):
               "Unexpected download page update")
 
 
+def sync(items):
+    sums, body = checksums(items), page(items)
+    event_tag = os.environ.get("RELEASE_TAG")
+    if event_tag:
+        check(ORIGIN.fullmatch(event_tag) and any(i["tag"] == event_tag for i in items.values()),
+              "This release has no matching current AZ10 packages. Check tag and filenames.")
+    check(os.environ.get("GITHUB_REPOSITORY") == REPO and os.environ.get("GH_TOKEN"),
+          "Run the downloads workflow in the official repo")
+    rel = target()
+    existing = {a["name"]: a["digest"] for a in rel["assets"] if a["state"] == "uploaded"}
+    with tempfile.TemporaryDirectory() as folder:
+        changed = {}
+        for name, item in items.items():
+            if existing.get(name) == item["asset"]["digest"]:
+                continue
+            path = Path(folder) / name
+            path.write_bytes(download(item["asset"], item["tag"]))
+            changed[name] = path
+        path = Path(folder) / "SHA256SUMS"
+        path.write_bytes(sums)
+        changed[path.name] = path
+        mirror(rel, changed, body)
+    final = target()
+    expected = {n: (i["asset"]["digest"], i["asset"]["size"]) for n, i in items.items()}
+    expected["SHA256SUMS"] = (digest(sums), len(sums))
+    ready = {a["name"]: (a["digest"], a["size"]) for a in final["assets"]
+             if a["state"] == "uploaded" and a["name"] in expected}
+    check(ready == expected, "Incomplete downloads release")
+    # An interrupted run may have switched filenames but missed cleanup.
+    for asset in final["assets"]:
+        for name in expected:
+            previous = f"previous-{asset['id']}-{name}"
+            if asset["name"] == previous:
+                api(f"/releases/assets/{asset['id']}", "DELETE")
+    print("All nine installers and archives plus SHA256SUMS verified")
+
+
+def verify_public(items):
+    sums, body = checksums(items), page(items)
+    rel = target()
+    assets = {a["name"]: a for a in rel["assets"]}
+    check(not rel["draft"] and rel["body"].replace("\r", "").strip() == body.strip(), "Stale page")
+    check(download(assets["SHA256SUMS"], TAG) == sums, "Stale checksums")
+    for name, item in items.items():
+        check(digest(download(assets[name], TAG)) == item["asset"]["digest"], name)
+        print("Public download verified", name, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sync", action="store_true", help="Refresh the fixed download assets")
@@ -239,9 +287,7 @@ def main():
     args = parser.parse_args()
     items = candidates(releases())
     verify_sources(items)
-    sums = checksums(items)
-    body = page(items)
-    print(body, flush=True)
+    print(page(items), flush=True)
     if args.links:
         with args.links.open("w", newline="", encoding="utf-8-sig") as f:
             writer = csv.writer(f)
@@ -249,47 +295,9 @@ def main():
             for name, item in items.items():
                 writer.writerow([name, item["asset"]["browser_download_url"], DIRECT + name])
     if args.sync:
-        event_tag = os.environ.get("RELEASE_TAG")
-        if event_tag:
-            check(ORIGIN.fullmatch(event_tag) and any(i["tag"] == event_tag for i in items.values()),
-                  "This release has no matching current AZ10 packages. Check tag and filenames.")
-        check(os.environ.get("GITHUB_REPOSITORY") == REPO and os.environ.get("GH_TOKEN"),
-              "Run the downloads workflow in the official repo")
-        rel = target()
-        existing = {a["name"]: a["digest"] for a in rel["assets"] if a["state"] == "uploaded"}
-        with tempfile.TemporaryDirectory() as folder:
-            changed = {}
-            for name, item in items.items():
-                if existing.get(name) == item["asset"]["digest"]:
-                    continue
-                path = Path(folder) / name
-                path.write_bytes(download(item["asset"], item["tag"]))
-                changed[name] = path
-            path = Path(folder) / "SHA256SUMS"
-            path.write_bytes(sums)
-            changed[path.name] = path
-            mirror(rel, changed, body)
-        final = target()
-        expected = {n: (i["asset"]["digest"], i["asset"]["size"]) for n, i in items.items()}
-        expected["SHA256SUMS"] = (digest(sums), len(sums))
-        ready = {a["name"]: (a["digest"], a["size"]) for a in final["assets"]
-                 if a["state"] == "uploaded" and a["name"] in expected}
-        check(ready == expected, "Incomplete downloads release")
-        # An interrupted run may have switched filenames but missed cleanup.
-        for asset in final["assets"]:
-            for name in expected:
-                previous = f"previous-{asset['id']}-{name}"
-                if asset["name"] == previous:
-                    api(f"/releases/assets/{asset['id']}", "DELETE")
-        print("All nine installers and archives plus SHA256SUMS verified")
+        sync(items)
     if args.check:
-        rel = target()
-        assets = {a["name"]: a for a in rel["assets"]}
-        check(not rel["draft"] and rel["body"].replace("\r", "").strip() == body.strip(), "Stale page")
-        check(download(assets["SHA256SUMS"], TAG) == sums, "Stale checksums")
-        for name, item in items.items():
-            check(digest(download(assets[name], TAG)) == item["asset"]["digest"], name)
-            print("Public download verified", name, flush=True)
+        verify_public(items)
 
 
 if __name__ == "__main__":

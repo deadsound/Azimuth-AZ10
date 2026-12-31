@@ -3,9 +3,6 @@ name: Refresh AZ10 downloads
 on:
   release:
     types: [published]
-  push:
-    branches: [main]
-    paths: [updates.json]
   workflow_dispatch:
 
 permissions: {}
@@ -15,22 +12,46 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  inspect:
+    if: github.repository == 'deadsound/Azimuth-AZ10' && ((github.event_name == 'release' && startsWith(github.event.release.tag_name, 'apps-')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: windows-2025
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    outputs:
+      report: ${{ steps.packages.outputs.report }}
+      revision: ${{ steps.checkout.outputs.commit }}
+    steps:
+      - id: checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Read application versions from verified packages
+        id: packages
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B .github/update_feed.py inspect
+
   mirror:
-    if: github.repository == 'deadsound/Azimuth-AZ10' && ((github.event_name == 'release' && startsWith(github.event.release.tag_name, 'apps-')) || (github.event_name != 'release' && github.ref == 'refs/heads/main'))
+    needs: inspect
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          ref: main
+          ref: ${{ needs.inspect.outputs.revision }}
           persist-credentials: false
           sparse-checkout: .github
-      - name: Test download selection and replacement
-        run: python3 -B .github/test_downloads.py
-      - name: Refresh verified aliases from public packages
+      - name: Test download replacement and feed safeguards
+        run: python3 -B -m unittest discover -s .github -p 'test_*.py'
+      - name: Sync downloads, verify public files and publish updates.json
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
+          VERIFIED_APPS: ${{ needs.inspect.outputs.report }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B .github/downloads.py --sync
+        run: python3 -B .github/update_feed.py publish
