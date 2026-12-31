@@ -22,7 +22,7 @@ body:
     id: version
     attributes:
       label: Version and platform
-      placeholder: SDK 1.1.0, Windows x64, MinGW-w64, RTX 3070, Vulkan
+      placeholder: AZ10 Encoder 0.4.0 Build 7, Apple silicon, macOS 15, Metal
     validations:
       required: true
   - type: input
@@ -34,7 +34,7 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: For Encoder, include the preset, source decoder and acceleration settings. Include host and driver details when relevant.
+      description: For Encoder, include the preset, source decoder and acceleration settings. For PNGs, add the bit depth, number of frames and selected rate. For drive issues, specify local disk, external drive or network share. Omit private paths.
     validations:
       required: true
   - type: textarea

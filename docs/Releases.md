@@ -2,6 +2,18 @@
 
 [Downloads](../README.md#downloads) · [Get started](Getting-Started.md) · [Compatibility](Compatibility.md)
 
+## AZ10 Public Preview 3
+
+[Preview 3 downloads](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-3) · [Checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/SHA256SUMS) · [Encoder guide](Encoder.md) · [Player guide](Applications.md)
+
+- **Windows Encoder 0.2.0 and Mac Encoder 0.4.0 Build 7** group numbered 8-bit and 16-bit PNGs into a single movie. Select a [frame rate](Encoder.md#png-sequences) from 23.976 to 60 fps. Choose 4:2:2 or 4:4:4 with full-resolution 10-bit straight alpha.
+- **Windows Encoder** offers an optional desktop shortcut for all users during MSI installation.
+- **Mac Encoder** shows progress while saving to exFAT drives such as the Samsung T5. Leave room for two copies until the save finishes.
+- **Windows Player 1.6.1** fixes opening files directly from network shares using UNC paths.
+- All three apps [check for updates](Applications.md#update-checks) daily by default. You control downloads and installation.
+
+Mac Player and the Adobe plug-ins remain at their Preview 1 versions. The codec SDK remains at 1.1.0.
+
 ## AZ10 Public Preview 2
 
 [Download Encoder](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-2) · [Setup and presets](Encoder.md) · [Measurements](Performance.md#standalone-encoder)

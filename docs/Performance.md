@@ -6,6 +6,8 @@
 
 [Encoder guide](Encoder.md) · [Public Preview 2](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-2)
 
+The Encoder measurements below cover **Preview 2**. They predate the [PNG sequence support in Preview 3](Encoder.md#png-sequences). Their export rates apply to the ProRes clips and settings shown.
+
 ### Signed build checks
 
 The signed Windows 0.1.0 and Mac 0.3.0 workers converted progressive 3840 × 2160, 60 fps ProRes clips to AZ10 MOV in Rec. 709 SDR. The test timed whole files, including worker startup and finalization. Each output matched the previously verified movie for that platform and setting by SHA-256. The two systems use different hardware and decoders.

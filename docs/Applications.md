@@ -2,27 +2,43 @@
 
 ## Standalone Encoder
 
-[Public Preview 2](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-2) adds the [free Windows and Mac Encoder](Encoder.md) for standalone conversion. See the [Encoder guide](Encoder.md) for its downloads, requirements, installation, removal and third-party libraries. On Mac, drag the Encoder app into Applications.
+[Public Preview 3](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-3) includes Windows Encoder 0.2.0 and Mac Encoder 0.4.0 Build 7. Both accept numbered PNGs with transparency. See the [Encoder guide](Encoder.md) for downloads, installation, frame rates and third-party libraries.
 
 ## Player and Adobe plug-ins
 
-**Public Preview 1** · [All release assets](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-1)
+[Preview 3](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-3) includes Windows Player 1.6.1. [Preview 1](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-1) supplies the Mac Player and Adobe plug-ins.
 
 Choose **AZ10 Player** for standalone playback, **Importer** to open AZ10 MOVs in Adobe applications, or **Exporter** to render from Premiere Pro and Media Encoder. Install both plug-ins to export and reimport a movie. No SDK installation is required.
 
 | Product | Windows x64 | Apple silicon · macOS 27+ |
 |---|---|---|
-| AZ10 Player | [1.6.0 · MSI](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Player-1.6.0-Windows-x64.msi) (67.5 MB) | [0.8.1 · DMG](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Player-0.8.1-macOS-arm64.dmg) (18.0 MB) |
+| AZ10 Player | [1.6.1 · MSI](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/AZ10-Player-1.6.1-Windows-x64.msi) | [0.8.1 · DMG](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Player-0.8.1-macOS-arm64.dmg) (18.0 MB) |
 | Adobe Importer | [0.2.1 · MSI](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Importer-0.2.1-Windows-x64.msi) (59.8 MB) | [0.2.0 · DMG](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Importer-0.2.0-macOS-arm64.dmg) (11.7 MB) |
 | Adobe Exporter | [1.8.0 · MSI](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Exporter-1.8.0-Windows-x64.msi) (52.3 MB) | [1.1.0 · DMG](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Exporter-1.1.0-macOS-arm64.dmg) (11.7 MB) |
 
-[Windows setup](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Windows-Setup.txt) · [Mac setup](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Mac-Setup.txt) · [SHA-256 checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/SHA256SUMS)
+[Windows Player checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/SHA256SUMS) · [Preview 1 Windows setup](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Windows-Setup.txt) · [Preview 1 Mac setup](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Mac-Setup.txt) · [Preview 1 checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/SHA256SUMS)
 
 ## Install or remove the Player or Adobe plug-ins
 
-**Windows.** Open the signed MSI and approve installation. For the Adobe plug-ins, open the target Adobe application once and quit it before running setup. Remove individual products in Windows Settings under Apps → Installed apps.
+**Windows.** For an update, close the app and remove the earlier version of that product in **Settings → Apps → Installed apps**. Open the signed MSI and approve installation. For the Adobe plug-ins, open the target Adobe application once and quit it before running setup. Remove individual products in Windows Settings under Apps → Installed apps.
 
 **Mac.** Open the notarized DMG and double-click Install.app in the disk image. Approve the administrator prompt. Keep the matching image for removal with Uninstall.app.
+
+## Network playback on Windows
+
+Player 1.6.1 opens files from Windows network shares using their full UNC paths. For example, open `\\server\share\show\intro.mp4` in File Explorer and choose AZ10 Player. A mapped drive letter is optional. If a file will not open, confirm that the same Windows account can read it in File Explorer. For a live show, test sustained playback over the network with the actual media.
+
+## Update checks
+
+Windows Encoder 0.2.0, Mac Encoder 0.4.0 and Windows Player 1.6.1 check a [small version file](https://github.com/deadsound/Azimuth-AZ10/blob/main/updates.json) on GitHub daily by default. Each app checks its own version. You decide whether to open the [downloads page](../README.md#downloads) and install an update. These checks send no media, filenames or queue settings.
+
+| Application | Check now | Change the daily setting |
+|---|---|---|
+| Windows Encoder | Updates → Check for Updates | Automatically check for updates |
+| Mac Encoder | AZ10 Encoder → Check for Updates | Automatically Check for Updates |
+| Windows Player | Sliders menu → Check for updates | Automatically check daily |
+
+In Windows Player, open the menu when playback is stopped. A badge signals an available update without interrupting playback. If you have an older version, get the new installer from the [downloads page](../README.md#downloads).
 
 ## Player and plug-in compatibility
 
@@ -39,7 +55,7 @@ Compare the entire SHA-256 digest with the matching line in the checksum file. T
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\AZ10-Player-1.6.0-Windows-x64.msi
+Get-FileHash -Algorithm SHA256 .\AZ10-Player-1.6.1-Windows-x64.msi
 ```
 
 **macOS Terminal**
@@ -50,7 +66,7 @@ shasum -a 256 AZ10-Player-0.8.1-macOS-arm64.dmg
 
 Use the normal operating system security checks. If the signature or checksum fails, stop and download the package again from the official release.
 
-## Tested in this preview
+## Adobe tests in Preview 1
 
 | Platform | Test | Result |
 |---|---|---|
@@ -67,8 +83,9 @@ Adobe, Premiere Pro, Media Encoder and After Effects are trademarks of Adobe. AZ
 
 The applications use [FFmpeg](https://ffmpeg.org/) shared libraries under the GNU Lesser General Public License, [version 3 or later on Windows](https://www.gnu.org/licenses/lgpl-3.0.html) and [version 2.1 or later on macOS](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). Player and the Windows importer also use libplacebo. The archives include third-party source, license notices and build instructions.
 
-- [Windows library sources · 961 MB](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Windows-Third-Party-Sources.zip)
-- [Mac library sources · 89 MB](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Mac-Third-Party.zip)
+- [Preview 3 Windows Player library sources](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/AZ10-Windows-Third-Party-Sources.zip)
+- [Preview 1 Windows library sources · 961 MB](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Windows-Third-Party-Sources.zip)
+- [Preview 1 Mac library sources · 89 MB](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-1/AZ10-Mac-Third-Party.zip)
 
 The [AZ10 codec SDK](https://github.com/deadsound/Azimuth-AZ10--Codec) is open source under the MIT license. The Player and plug-ins are free, closed-source applications. The third-party licenses apply independently to their components.
 
