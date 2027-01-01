@@ -66,6 +66,7 @@ V4 and v5 compress color with a lossy transform. V5 preserves all 1,024 alpha co
 ## Documentation
 
 - [Encode a batch on Windows or Mac](docs/Encoder.md)
+- [Use the command-line encoder on Windows or Mac](docs/Encoder-CLI.md) · [PNG sequences](docs/Encoder-CLI.md#png-sequences) · [ProRes 4444 with transparency](docs/Encoder-CLI.md#prores-4444-with-transparency)
 - [Build the SDK and make a sample MOV](docs/Getting-Started.md)
 - [Compare playback and decoder results](docs/Performance.md)
 - [Integrate the C API](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/docs/Integration.md) · [Vulkan](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/docs/GPU.md) · [Metal](https://github.com/deadsound/Azimuth-AZ10--Codec/blob/v1.1.0/docs/Metal.md)

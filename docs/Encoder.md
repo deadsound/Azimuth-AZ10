@@ -2,7 +2,7 @@
 
 Turn footage, numbered PNG sequences or folders of overlays into 10-bit AZ10 MOV files. Encoder is a free, closed-source desktop app for Windows and Apple silicon. It works independently of Adobe software. To play the results, use [AZ10 Player](Applications.md) or another AZ10-compatible application.
 
-[**Download AZ10 Encoder for Windows or Mac**](https://github.com/deadsound/Azimuth-AZ10/releases/tag/downloads) · [Release history](Releases.md)
+[**Download AZ10 Encoder for Windows or Mac**](https://github.com/deadsound/Azimuth-AZ10/releases/tag/downloads) · [Command-line guide and options](Encoder-CLI.md) · [Release history](Releases.md)
 
 ## Install and remove
 
