@@ -1,4 +1,4 @@
-"""Derive the existing AZ10 app feed from verified, signed download packages."""
+"""Derive the AZ10 app feed from verified, signed download packages."""
 import argparse
 import base64
 import json
@@ -16,10 +16,26 @@ from downloads import check
 WIN_PLAYER = "player-windows-x64"
 WIN_ENCODER = "encoder-windows-x64"
 MAC_ENCODER = "encoder-macos-arm64"
+MAC_PLAYER = "player-macos-arm64"
 PACKAGES = {
     WIN_PLAYER: "AZ10-Player-Windows-x64.msi",
     WIN_ENCODER: "AZ10-Encoder-Windows-x64.msi",
     MAC_ENCODER: "AZ10-Encoder-macOS-arm64.dmg",
+    MAC_PLAYER: "AZ10-Player-macOS-arm64.dmg",
+    "exporter-windows-x64": "AZ10-Exporter-Windows-x64.msi",
+    "importer-windows-x64": "AZ10-Importer-Windows-x64.msi",
+    "exporter-macos-arm64": "AZ10-Exporter-macOS-arm64.dmg",
+    "importer-macos-arm64": "AZ10-Importer-macOS-arm64.dmg",
+}
+# Where each Mac product is inside its disk image, and its bundle identifier.
+MAC = {
+    "Encoder": ("AZ10 Encoder/AZ10 Encoder.app", "com.azimuthengine.AZ10Encoder"),
+    "Player": ("AZ10 Player {version}/Install.app/Contents/Helpers/AZ10 Player.app",
+               "com.azimuthdigitalmedia.AZ10Player"),
+    "Exporter": ("AZ10 Exporter {version}/Install.app/Contents/PlugIns/ExporterAZ10.bundle",
+                 "com.azimuthdigitalmedia.ExporterAZ10"),
+    "Importer": ("AZ10 Importer {version}/Install.app/Contents/PlugIns/ImporterAZ10.bundle",
+                 "com.azimuthdigitalmedia.ImporterAZ10"),
 }
 FEED = "/contents/updates.json"
 
@@ -35,17 +51,17 @@ def number(row):
     return parts
 
 
-def mac_version(dmg):
+def mac_version(dmg, product, version):
+    folder, identifier = MAC[product]
     # The app and its bundled command-line encoder have different versions.
     tool = shutil.which("7z") or str(Path(os.environ["ProgramFiles"]) / "7-Zip/7z.exe")
     result = subprocess.run(
         [tool, "x", "-so", "-bd", "-y", "-spd", str(dmg),
-         "AZ10 Encoder/AZ10 Encoder.app/Contents/Info.plist"],
+         folder.format(version=version) + "/Contents/Info.plist"],
         stdout=subprocess.PIPE, timeout=60, check=True)
     check(0 < len(result.stdout) <= 64 * 1024, "Missing or oversized app Info.plist")
     plist = plistlib.loads(result.stdout)
-    check(plist["CFBundleIdentifier"] == "com.azimuthengine.AZ10Encoder",
-          "Expected the production Mac Encoder")
+    check(plist["CFBundleIdentifier"] == identifier, "Expected the production Mac " + product)
     build = plist["CFBundleVersion"]
     check(isinstance(build, str) and re.fullmatch("[0-9]{1,5}", build), "Invalid Mac build")
     return {"version": plist["CFBundleShortVersionString"], "build": int(build)}
@@ -85,11 +101,14 @@ def inspect(items):
             path = Path(tmp) / item["asset"]["name"]
             path.write_bytes(d.download(item["asset"], item["tag"]))
             files[name] = path
-        apps = {
-            WIN_PLAYER: windows_version(files[PACKAGES[WIN_PLAYER]], "Player"),
-            WIN_ENCODER: windows_version(files[PACKAGES[WIN_ENCODER]], "Encoder", files[d.PORTABLE]),
-            MAC_ENCODER: mac_version(files[PACKAGES[MAC_ENCODER]]),
-        }
+        apps = {}
+        for key, name in PACKAGES.items():
+            product = name.split("-")[1]
+            if "-Windows-" in name:
+                apps[key] = windows_version(files[name], product,
+                                            files[d.PORTABLE] if key == WIN_ENCODER else None)
+            else:
+                apps[key] = mac_version(files[name], product, items[name]["version"])
     report = {"source": fingerprint(items), "apps": apps}
     validate(items, report)
     return report
@@ -107,8 +126,12 @@ def read_feed():
 def prepare(feed, apps):
     updated = {**feed, "apps": dict(feed["apps"])}
     for key in PACKAGES:
-        old, new = feed["apps"][key], apps[key]
-        before, after = number(old), number(new)
+        old, new = feed["apps"].get(key), apps[key]
+        after = number(new)
+        if old is None:  # A product's first release with an update notice.
+            updated["apps"][key] = {"version": new["version"], "build": new["build"]}
+            continue
+        before = number(old)
         check(after >= before, f"Refusing to downgrade {key} from {before} to {after}")
         if after > before:
             updated["apps"][key] = {**old, "version": new["version"], "build": new["build"]}
@@ -127,7 +150,7 @@ def publish(items, report):
     check(fingerprint(d.candidates(d.releases())) == report["source"],
           "A release changed during verification. Retry.")
     if updated == current:
-        print("All three update entries are current. No commit needed.")
+        print("Every update entry is current. No commit needed.")
         return
     # GitHub rejects the write if someone else edited the file in the meantime.
     result = d.api(FEED, "PUT", {

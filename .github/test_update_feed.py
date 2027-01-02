@@ -14,6 +14,11 @@ class UpdateFeed(unittest.TestCase):
             feed.WIN_PLAYER: {"version": "1.6.1", "build": 0},
             feed.WIN_ENCODER: {"version": "0.2.0", "build": 0},
             feed.MAC_ENCODER: {"version": "0.4.0", "build": 7},
+            feed.MAC_PLAYER: {"version": "0.8.1", "build": 10},
+            "exporter-windows-x64": {"version": "1.8.0", "build": 0},
+            "importer-windows-x64": {"version": "0.2.1", "build": 1},
+            "exporter-macos-arm64": {"version": "1.1.0", "build": 3},
+            "importer-macos-arm64": {"version": "0.2.0", "build": 3},
             "future-app": {"version": "1.0.0", "build": 2},
         }}
         self.files = {n: n.encode() for n in d.NAMES}
@@ -77,6 +82,15 @@ class UpdateFeed(unittest.TestCase):
         self.current["apps"][feed.MAC_ENCODER] = {"version": "0.3.9", "build": 99}
         self.publish()
         self.assertEqual(self.current["apps"][feed.MAC_ENCODER], {"version": "0.4.0", "build": 7})
+
+    def test_first_entry_of_a_product_is_added(self):
+        before = {k: v for k, v in self.current["apps"].items() if k != feed.MAC_PLAYER}
+        self.current["apps"] = dict(before)
+        self.publish()
+        self.assertEqual(self.current["apps"], {**before, feed.MAC_PLAYER: {"version": "0.8.1", "build": 10}})
+
+    def test_every_installer_has_an_update_entry(self):
+        self.assertEqual(set(feed.PACKAGES.values()), d.NAMES - {d.PORTABLE})
 
     def test_no_change_still_verifies_every_download(self):
         self.publish()

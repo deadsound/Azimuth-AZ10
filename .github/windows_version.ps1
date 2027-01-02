@@ -3,7 +3,7 @@
 # the application version resource's host file. No installer action is invoked.
 param(
     [Parameter(Mandatory)][string]$Msi,
-    [Parameter(Mandatory)][ValidateSet('Player','Encoder')][string]$Role,
+    [Parameter(Mandatory)][ValidateSet('Player','Encoder','Importer','Exporter')][string]$Role,
     [string]$Portable
 )
 $ErrorActionPreference = 'Stop'
@@ -30,7 +30,7 @@ $Msi = (Get-Item -LiteralPath $Msi).FullName
 $publisher = Get-SignedPublisher $Msi
 $installer = New-Object -ComObject WindowsInstaller.Installer
 $database = $installer.OpenDatabase($Msi, 0)
-$main = "AZ10 $Role.exe"
+$main = if ($Role -in 'Importer','Exporter') { "${Role}AZ10.prm" } else { "AZ10 $Role.exe" }
 $product = (Read-MsiRow 'SELECT `Value` FROM `Property` WHERE `Property`=''ProductName''').StringData(1)
 $version = (Read-MsiRow 'SELECT `Value` FROM `Property` WHERE `Property`=''ProductVersion''').StringData(1)
 $media = (Read-MsiRow 'SELECT `Cabinet` FROM `Media`').StringData(1)

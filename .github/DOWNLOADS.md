@@ -12,13 +12,16 @@ Use the [permanent download page](https://github.com/deadsound/Azimuth-AZ10/rele
 
 The workflow selects the highest numeric version per package, using publication time to break ties. A release may update only part of the catalog. Use a fresh release tag when publishing a new build of an existing version.
 
-A read-only job checks the versioned packages against their published digests and inspects the three apps that support notifications. It does not install or launch them.
+A read-only job checks the versioned packages against their published digests and inspects the version inside each installer. It does not install or launch them.
 
 | Feed key | Version and build |
 |---|---|
 | `player-windows-x64` | Four numeric file version fields in the signed Player executable inside the MSI |
 | `encoder-windows-x64` | Four numeric file version fields in the signed Encoder executable inside the MSI, also checked against the portable ZIP |
-| `encoder-macos-arm64` | Production Encoder app bundle's `CFBundleShortVersionString` and `CFBundleVersion` inside the DMG |
+| `exporter-windows-x64`, `importer-windows-x64` | Four numeric file version fields in the signed plug-in (`.prm`) inside the MSI |
+| `encoder-macos-arm64`, `player-macos-arm64`, `exporter-macos-arm64`, `importer-macos-arm64` | The production bundle's `CFBundleShortVersionString` and `CFBundleVersion` inside the DMG |
+
+The Exporter reads both plug-in entries. A product without an entry gets one with its first release.
 
 The publishing job checks the inspected package identities again before changing the permanent downloads. It verifies all nine public downloads and their combined checksums without sending credentials on the download requests. It then checks for a newer release and commits only the changed version entries in a single update to `updates.json`. A build increase alone counts as an update. The feed retains schema 1, unrelated fields and existing entries. No version changes means no commit.
 
