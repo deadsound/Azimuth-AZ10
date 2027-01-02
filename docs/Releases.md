@@ -2,6 +2,17 @@
 
 [Current downloads](https://github.com/deadsound/Azimuth-AZ10/releases/tag/downloads) · [Get started](Getting-Started.md) · [Compatibility](Compatibility.md)
 
+## AZ10 Public Preview 4
+
+[Preview 4 downloads](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-4) · [Checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-4/SHA256SUMS) · [Encoder guide](Encoder.md) · [Player and Adobe guide](Applications.md)
+
+- **Windows Encoder 0.2.1 and Mac Encoder 0.4.1 Build 8** convert NotchLC files. Earlier versions stopped with "Color metadata changed mid-stream".
+- **Full-range sources** that keep their sampling (4:2:2 to 4:2:2 or 4:4:4 to 4:4:4) now convert with the right contrast. Earlier Encoders wrote full-range values marked as video range. Convert affected clips again.
+- **Mac Player 0.8.2 Build 11** and the **Adobe Exporter** (Windows 1.8.1, Mac 1.1.1 Build 4) tell you when a newer version is out. [You control downloads and installation](Applications.md#update-checks).
+- **These installers replace an earlier version.** There is no need to remove it first.
+
+Windows Player 1.6.1 and the Adobe Importers (Windows 0.2.1, Mac 0.2.0) are unchanged. The codec SDK remains at 1.1.0.
+
 ## AZ10 Public Preview 3
 
 [Preview 3 downloads](https://github.com/deadsound/Azimuth-AZ10/releases/tag/apps-preview-3) · [Checksums](https://github.com/deadsound/Azimuth-AZ10/releases/download/apps-preview-3/SHA256SUMS) · [Encoder guide](Encoder.md) · [Player guide](Applications.md)

@@ -6,7 +6,7 @@ Turn footage, numbered PNG sequences or folders of overlays into 10-bit AZ10 MOV
 
 ## Install and remove
 
-- **Windows installer** · Quit Encoder. Remove an earlier MSI installation under **Settings → Apps → Installed apps**, then run the new MSI. The Start menu entry is automatic. Select **Create a desktop shortcut for all users** for a shared desktop icon. The box is clear by default. Uninstalling removes both managed shortcuts.
+- **Windows installer** · Quit Encoder and run the MSI. Version 0.2.1 or later replaces an earlier MSI version. The Start menu entry is automatic. Select **Create a desktop shortcut for all users** for a shared desktop icon. The box is clear by default, also when updating. Uninstalling removes both managed shortcuts.
 - **Windows portable** · Extract the entire ZIP to a local folder. Open `AZ10 Encoder.exe` and keep the engine folder beside it. Quit the app before removing the extracted folder. The ZIP creates no shortcuts.
 
 - **Apple silicon** · The app targets macOS 15 and later. Open the DMG, drag AZ10 Encoder to Applications, eject the image and launch the copy in Applications. To remove it, quit the app and move that copy to the Trash. The Mac Player and Adobe plug-ins have separate system requirements.
@@ -57,7 +57,7 @@ Use consecutive frame numbers with no duplicates. If a frame is missing or chang
 
 Smaller Q numbers keep more detail and generally increase file size. AZ10 v4 and v5 compress color with a lossy transform. With straight transparency, v5 stores coverage losslessly **at 10-bit precision** even in 4:2:2. Higher-precision input alpha is converted to 10 bits. Discarding alpha removes the matte without compositing it onto a background.
 
-Use **Match source** for supported SDR sources or choose an explicit Rec. 709 or Rec. 2020 SDR conversion. Prepare HDR, ACES, premultiplied alpha, rotated, interlaced and variable-frame-rate material before encoding. Auto PCM copies supported PCM or converts other supported audio to 24-bit PCM. Check ancillary and subtitle tracks separately.
+Use **Match source** for supported SDR sources or choose an explicit Rec. 709 or Rec. 2020 SDR conversion. NotchLC files are read as full-range Rec. 709 SDR. Prepare HDR, ACES, premultiplied alpha, rotated, interlaced and variable-frame-rate material before encoding. Auto PCM copies supported PCM or converts other supported audio to 24-bit PCM. Check ancillary and subtitle tracks separately.
 
 ## Acceleration
 
